@@ -1,9 +1,10 @@
 use serde::Deserialize;
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Clone)]
 pub struct Config {
     pub database_url: String,
     pub server_port: u16,
+    pub jwt_secret: String,
 }
 
 impl Config {
