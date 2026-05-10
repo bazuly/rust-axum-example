@@ -66,6 +66,7 @@ async fn main() {
     let app = Router::new()
         .merge(SwaggerUi::new("/docs").url("/api-docs/openapi.json", ApiDoc::openapi()))
         .nest("/users", crate::handlers::user::router(app_state.clone()))
+        .nest("/trips", crate::handlers::trip::router(app_state.clone()))
         .with_state(app_state)
         .layer(cors)
         .layer(TraceLayer::new_for_http());

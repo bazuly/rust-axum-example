@@ -36,6 +36,7 @@ impl UserService {
                 .map_err(|e| e.to_string())?
             {
                 if existing.id != id {
+                    // TODO: rework ALL exceptions by layers
                     return Err("Email already taken".to_string());
                 }
             }
