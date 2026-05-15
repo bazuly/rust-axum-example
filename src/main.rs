@@ -5,6 +5,7 @@ mod middleware;
 mod repository;
 mod service;
 mod state;
+mod tests;
 mod utils;
 
 use crate::state::AppState;
